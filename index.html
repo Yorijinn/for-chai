@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tulip Bloom</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(-45deg, #bfe9ff, #e0f7ff, #ffd6e0, #e0f7ff);
+      background-size: 400% 400%;
+      animation: bgShift 10s ease infinite;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hint {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    svg {
+      width: 180px;
+      height: auto;
+    }
+
+    .stem {
+      fill: #2ecc71;
+      transform-origin: bottom;
+      animation: growStem 1.5s ease forwards;
+    }
+
+    .leaf {
+      fill: #2ecc71;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 0.8s;
+    }
+
+    .petal {
+      fill: #ff6b81;
+      transform-origin: center;
+      transform: scale(0);
+      animation: bloom 2s ease forwards 1.2s, sway 4s ease-in-out infinite;
+    }
+
+    .center {
+      fill: #e84393;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 2s;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 16px;
+      color: #2c3e50;
+      opacity: 0;
+      max-width: 280px;
+      line-height: 1.6;
+      transition: 1s ease;
+    }
+
+    .show .message {
+      opacity: 1;
+    }
+
+    @keyframes growStem {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hint">Tap the tulip 🌷</div>
+
+  <div class="container" id="container">
+    <svg viewBox="0 0 200 300">
+
+      <!-- Stem -->
+      <rect x="95" y="120" width="10" height="150" class="stem" />
+
+      <!-- Leaves -->
+      <ellipse cx="80" cy="190" rx="35" ry="15" class="leaf" transform="rotate(-25 80 190)" />
+      <ellipse cx="120" cy="220" rx="35" ry="15" class="leaf" transform="rotate(25 120 220)" />
+
+      <!-- Tulip -->
+      <path class="petal" d="M100 60
+        C85 40, 70 60, 85 90
+        C90 110, 110 110, 115 90
+        C130 60, 115 40, 100 60 Z" />
+
+      <!-- Center -->
+      <circle cx="100" cy="85" r="10" class="center" />
+    </svg>
+
+    <div class="message" id="message">
+      Even if I can't give you a real one yet,<br><br>
+
+      I'll always find a way to give you one — even if it's made of words, time, and effort.<br><br>
+
+      I love you, and I hope you always remember how important you are to me.<br><br>
+
+      You’re not just someone I care about… you’re someone I choose, always.
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+
+    function reveal() {
+      container.classList.add("show");
+    }
+
+    // works on iOS Safari + mobile + desktop
+    container.addEventListener("click", reveal);
+    container.addEventListener("touchstart", reveal);
+  </script>
+
+</body>
+</html>
